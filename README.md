@@ -57,7 +57,7 @@ Each weapon type gets its own effect, and everything is tuned from an in-game se
 
 Press **J** in game to open the settings screen.
 
-- **Per-weapon rows:** click an effect button to cycle forward, **Shift-click** to cycle backward.
+- **Per-weapon rows:** click an effect button to cycle forward, or the small **<** button beside it to cycle backward.
   Click **Test** to close the menu and play that effect a few blocks in front of you.
 - **Kill Effects ON/OFF:** master switch.
 - **Intensity:** scales particle counts (0.25 to 3.0). Lower it if your frame rate dips.
