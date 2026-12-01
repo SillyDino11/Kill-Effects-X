@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "killeffectsx",
+  "version": "${version}",
+  "name": "Kill Effects X",
+  "description": "Custom, configurable kill effects for swords, axes, maces, spears, bows, crossbows and tridents. Press J to open the settings.",
+  "authors": ["Silly_Dino11"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.killeffectsx.KillEffectsXClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
