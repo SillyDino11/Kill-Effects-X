@@ -30,24 +30,28 @@ public class SettingsScreen extends Screen {
     @Override
     protected void init() {
         KillConfig cfg = KillConfig.get();
-        int left = this.width / 2 - 200;
-        int right = this.width / 2 + 20;
+        int left = this.width / 2 - 210;
+        int right = this.width / 2 + 16;
 
         // ---- left column: one row per weapon
         int i = 0;
         for (WeaponType wt : WeaponType.values()) {
             int y = TOP + i * ROW;
-            this.addDrawableChild(ButtonWidget.builder(effectLabel(cfg, wt), b -> {
-                int dir = Screen.hasShiftDown() ? -1 : 1;
-                cfg.effects.put(wt, cfg.effectFor(wt).next(dir));
+            ButtonWidget effectBtn = ButtonWidget.builder(effectLabel(cfg, wt), b -> {
+                cfg.effects.put(wt, cfg.effectFor(wt).next(1));
                 b.setMessage(effectLabel(cfg, wt));
-            }).dimensions(left + 62, y, 100, 20).build());
+            }).dimensions(left + 74, y, 104, 20).build();
+            this.addDrawableChild(ButtonWidget.builder(Text.literal("<"), b -> {
+                cfg.effects.put(wt, cfg.effectFor(wt).next(-1));
+                effectBtn.setMessage(effectLabel(cfg, wt));
+            }).dimensions(left + 56, y, 16, 20).build());
+            this.addDrawableChild(effectBtn);
 
             this.addDrawableChild(ButtonWidget.builder(Text.literal("Test"), b -> {
                 EffectType t = cfg.effectFor(wt);
                 this.client.setScreen(null);
                 KillTracker.preview(t);
-            }).dimensions(left + 166, y, 34, 20).build());
+            }).dimensions(left + 180, y, 34, 20).build());
             i++;
         }
 
@@ -104,9 +108,9 @@ public class SettingsScreen extends Screen {
         super.render(ctx, mouseX, mouseY, delta);
         ctx.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 12, 0xFFFFFF);
         ctx.drawCenteredTextWithShadow(this.textRenderer,
-                Text.literal("Click an effect to cycle (Shift = backwards). \"Test\" plays it in front of you."),
+                Text.literal("Click an effect to cycle forward, \"<\" to go back. \"Test\" plays it in front of you."),
                 this.width / 2, 26, 0xAAAAAA);
-        int left = this.width / 2 - 200;
+        int left = this.width / 2 - 210;
         int i = 0;
         for (WeaponType wt : WeaponType.values()) {
             ctx.drawTextWithShadow(this.textRenderer, Text.literal(wt.label), left, TOP + i * ROW + 6, 0xFFFFFF);
